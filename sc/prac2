@@ -1,0 +1,23 @@
+import cv2 
+
+import numpy as np 
+
+i1=cv2.imread("im1.jpg") 
+
+i2=cv2.imread("im2.jpg") 
+
+st= cv2.Stitcher_create() 
+
+cv2.imshow("Image 1",i1) 
+
+cv2.imshow("Image 2",i2) 
+
+s,f= st.stitch([i1,i2]) 
+
+if s==cv2.Stitcher_OK: 
+
+    cv2.imshow("STITCHED IMAGE",f) 
+
+else: 
+
+    print("ERRORR........") 
