@@ -1,0 +1,100 @@
+
+import cv2 
+
+import numpy as n 
+
+import matplotlib.pyplot as plt  
+
+img = cv2.imread("640-480.jpg") 
+
+#LINEAR TRANSLATION 
+
+d 
+
+T= n.float32([[0,1,100],[1,0,50]]) 
+
+r,c,ch=img.shape 
+
+i1= cv2.warpAffine(img,T,(c,r)) 
+
+print(i1.shape) 
+
+#ROTATION 
+
+T1= cv2.getRotationMatrix2D((c/2,r/2),45,1) 
+
+i2= cv2.warpAffine(img,T1,(c,r)) 
+
+ 
+
+#SCALING 
+
+i3=cv2.resize(img,None,fx=0.3,fy=0.3) 
+
+#FLIPPING 
+
+i4=cv2.flip(img,1) 
+
+i5=cv2.flip(img,0) 
+
+cv2.imshow("IMAGE",img) 
+
+cv2.imshow("TRANSLATION",i1) 
+
+cv2.imshow("ROTATION",i2) 
+
+cv2.imshow("SCALING",i3) 
+
+cv2.imshow("FLIPPING HORIZONTALLY",i4) 
+
+cv2.imshow("FLIPPING VERTICALLY",i5) 
+
+plt.subplot(2,3,1) 
+
+plt.imshow(img) 
+
+plt.title("Original") 
+
+ 
+
+plt.subplot(2,3,2) 
+
+plt.imshow(i1) 
+
+plt.title("TRANSLATED") 
+
+ 
+
+ 
+
+plt.subplot(2,3,3) 
+
+plt.imshow(i2) 
+
+plt.title("ROTATED") 
+
+ 
+
+plt.subplot(2,3,4) 
+
+plt.imshow(i3) 
+
+plt.title("SCALED") 
+
+ 
+
+plt.subplot(2,3,5) 
+
+plt.imshow(i4) 
+
+plt.title("FLIPPED H") 
+
+ 
+
+plt.subplot(2,3,6) 
+
+plt.imshow(i5) 
+
+plt.title("FLIPPED V") 
+
+plt.show() 
